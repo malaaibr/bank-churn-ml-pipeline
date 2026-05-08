@@ -1,0 +1,539 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:transparent;padding:0 0 2rem}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+.epic-banner{padding:14px 18px;border-radius:var(--border-radius-lg);margin-bottom:10px;border:0.5px solid var(--color-border-tertiary)}
+.epic-label{font-size:10px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.epic-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.epic-sub{font-size:12px;color:var(--color-text-secondary);margin-top:3px;line-height:1.5}
+
+.story-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:10px;overflow:hidden}
+.story-head{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;padding:10px 14px;cursor:pointer;user-select:none}
+.story-head:hover{background:var(--color-background-secondary)}
+.story-id{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.story-headline{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.story-meta{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.sp-badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:10px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.prio{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.prio-high{background:#E24B4A}
+.prio-med{background:#EF9F27}
+.prio-low{background:#639922}
+.chev{font-size:11px;color:var(--color-text-tertiary);margin-left:4px;transition:transform .18s}
+.open .chev{transform:rotate(90deg)}
+
+.story-body{border-top:0.5px solid var(--color-border-tertiary);padding:12px 14px;display:none}
+.open .story-body{display:block}
+
+.as-a{font-size:12px;font-style:italic;color:var(--color-text-secondary);margin-bottom:10px;line-height:1.6;padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:3px solid var(--color-border-secondary);border-radius:0}
+
+.section-label{font-size:10px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--color-text-tertiary);margin:10px 0 5px}
+
+.ac-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.ac-item{display:grid;grid-template-columns:18px 1fr;gap:0 8px;font-size:12px;line-height:1.55;align-items:start}
+.ac-check{width:16px;height:16px;border-radius:3px;background:var(--color-background-success);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ac-check svg{width:10px;height:10px;stroke:var(--color-text-success);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ac-text{color:var(--color-text-primary)}
+.ac-code{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:3px;color:var(--color-text-primary)}
+
+.dep-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.dep-pill{font-size:11px;padding:2px 8px;border-radius:10px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary)}
+.dep-pill.blocks{background:#FFEBEE;border-color:#FFCDD2;color:#B71C1C}
+.dep-pill.needs{background:#E3F2FD;border-color:#BBDEFB;color:#0D47A1}
+.dep-pill.produces{background:#E8F5E9;border-color:#C8E6C9;color:#1B5E20}
+
+.dod-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px;margin-top:6px;font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.dod-box strong{color:var(--color-text-primary);font-weight:500}
+
+.handoff-banner{background:var(--color-background-info);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:8px 12px;margin:12px 0 6px;font-size:12px;color:var(--color-text-info);line-height:1.5}
+.handoff-banner strong{font-weight:500}
+
+.epic-divider{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--color-text-tertiary)}
+.epic-divider::before,.epic-divider::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500}
+.tag-de{background:#E3F2FD;color:#0D47A1}
+.tag-ml{background:#E8F5E9;color:#1B5E20}
+.tag-both{background:#F3E5F5;color:#4A148C}
+
+.discussion-card{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);margin-bottom:8px;overflow:hidden}
+.disc-head{padding:8px 14px;font-size:12.5px;font-weight:500;cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
+.disc-head:hover{background:var(--color-background-secondary)}
+.disc-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0}
+.disc-body{padding:0 14px 12px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.disc-body p{margin-top:8px}
+.disc-body strong{color:var(--color-text-primary);font-weight:500}
+
+.ask-btn{display:inline-block;margin-top:8px;font-size:12px;padding:5px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;cursor:pointer;color:var(--color-text-secondary)}
+.ask-btn:hover{background:var(--color-background-secondary)}
+</style>
+
+<h2 class="sr-only">Complete user story board for Bank Churn ML project — Data Engineer epics, acceptance criteria, and post-DE discussion questions</h2>
+
+<div style="padding:1rem 0 0">
+
+<div style="font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:6px">Project · Bank Churn Prediction</div>
+<div style="font-size:17px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Full user story board</div>
+<div style="font-size:12.5px;color:var(--color-text-secondary);margin-bottom:16px;line-height:1.6">15 stories across 4 epics · Data Engineer handoff gate at Epic 2 exit · Discussion checklist below</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:20px">
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center">
+    <div style="font-size:22px;font-weight:500;color:var(--color-text-primary)">15</div>
+    <div style="font-size:11px;color:var(--color-text-tertiary)">total stories</div>
+  </div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center">
+    <div style="font-size:22px;font-weight:500;color:var(--color-text-primary)">4</div>
+    <div style="font-size:11px;color:var(--color-text-tertiary)">epics</div>
+  </div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center">
+    <div style="font-size:22px;font-weight:500;color:var(--color-text-primary)">8</div>
+    <div style="font-size:11px;color:var(--color-text-tertiary)">DE stories</div>
+  </div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center">
+    <div style="font-size:22px;font-weight:500;color:var(--color-text-primary)">7</div>
+    <div style="font-size:11px;color:var(--color-text-tertiary)">ML stories</div>
+  </div>
+</div>
+
+<div class="epic-divider">Epic 1 · Data ingestion &amp; profiling</div>
+
+<div class="epic-banner" style="background:#E3F2FD;border-color:#BBDEFB">
+  <div class="epic-label" style="color:#0D47A1">Epic 1</div>
+  <div class="epic-title">Data ingestion &amp; profiling</div>
+  <div class="epic-sub">Role: Data Engineer · Outcome: confirmed data contract delivered to team · Stories DE-01 → DE-03</div>
+  <div class="tag-row"><span class="tag tag-de">Data Engineer</span></div>
+</div>
+
+<div class="story-card" id="s-de01">
+  <div class="story-head" onclick="tog('s-de01')">
+    <span class="story-id" style="background:#E3F2FD;color:#0D47A1">DE-01</span>
+    <span class="story-headline">Load and validate the raw CSV file</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">3 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want to load Bank_Churn_Modelling.csv and confirm its structural integrity so that the team starts from a verified, agreed-upon data contract."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">File loads with <span class="ac-code">pd.read_csv()</span> — no parse errors, no dtype coercion warnings</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Assertion passes: shape is exactly <span class="ac-code">(10000, 14)</span></span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Notebook cell prints column names, dtypes (12 numeric, 2 string), and first 5 rows</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text"><span class="ac-code">df.duplicated().sum()</span> == 0 — no duplicate rows</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Cell output is committed with visible print output — no empty outputs</span></li>
+    </ul>
+    <div class="section-label">Definition of done</div>
+    <div class="dod-box"><strong>Done when:</strong> A markdown cell documents the data contract: 10,000 rows, 14 columns, zero duplicates, zero missing, 2 nominal categoricals (Geography, Gender), 1 binary target (Exited). Signed off by team lead before DE-02 begins.</div>
+    <div class="section-label">Dependencies</div>
+    <div class="dep-row"><span class="dep-pill produces">produces → DE-02, DE-03</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-de02">
+  <div class="story-head" onclick="tog('s-de02')">
+    <span class="story-id" style="background:#E3F2FD;color:#0D47A1">DE-02</span>
+    <span class="story-headline">Audit missing values and data quality</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">2 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want a complete missing-value audit so that the ML Engineer knows exactly which preprocessing steps are required before modelling."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text"><span class="ac-code">missing_report(df)</span> runs and returns a DataFrame of count + % per column</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Report confirms 0 missing values across all 14 columns — documented in markdown</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Ranges validated: CreditScore 350–850, Age 18–92, Tenure 0–10, Balance 0–250K — no impossible values flagged</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown cell explicitly states: "No imputation required — dataset is complete"</span></li>
+    </ul>
+    <div class="section-label">Definition of done</div>
+    <div class="dod-box"><strong>Done when:</strong> Quality audit note is added to the notebook stating clean status. If any missing values were found (they aren't), the strategy (mean/mode/drop) would be documented here. This cell is the formal sign-off on raw data quality.</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← DE-01</span><span class="dep-pill produces">produces → DE-04</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-de03">
+  <div class="story-head" onclick="tog('s-de03')">
+    <span class="story-id" style="background:#E3F2FD;color:#0D47A1">DE-03</span>
+    <span class="story-headline">Profile and classify every column by role</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">2 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want each column classified as DROP / TARGET / NUMERIC / BINARY / NOMINAL so that every downstream preprocessing decision has a documented rationale."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">RowNumber, CustomerId, Surname classified as DROP with reason: "administrative identifier — zero predictive value, leakage risk if included"</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Exited classified as TARGET — binary (0=Stayed, 1=Churned)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">CreditScore, Age, Tenure, Balance, NumOfProducts, EstimatedSalary classified as NUMERIC → StandardScaler</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">HasCrCard, IsActiveMember classified as BINARY FLAG → passthrough (already 0/1)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Geography (3 values: France, Germany, Spain) → OHE drop-first. Gender (2 values) → OHE drop-first</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Column contract table printed in notebook as markdown — one row per column</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> Column role table is present in notebook and reviewed in standup. This table becomes the single source of truth for all encoding decisions in DE-06.</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← DE-01</span><span class="dep-pill produces">produces → DE-06</span></div>
+  </div>
+</div>
+
+<div class="epic-divider">Epic 2 · EDA &amp; visualisation</div>
+
+<div class="epic-banner" style="background:#E8F5E9;border-color:#C8E6C9">
+  <div class="epic-label" style="color:#1B5E20">Epic 2</div>
+  <div class="epic-title">EDA &amp; visualisation</div>
+  <div class="epic-sub">Role: Data Engineer · Outcome: visual insight pack delivered to ML Engineer for modelling decisions · Stories DE-04 → DE-05</div>
+  <div class="tag-row"><span class="tag tag-de">Data Engineer</span></div>
+</div>
+
+<div class="story-card" id="s-de04">
+  <div class="story-head" onclick="tog('s-de04')">
+    <span class="story-id" style="background:#E8F5E9;color:#1B5E20">DE-04</span>
+    <span class="story-headline">Visualise target distribution and class imbalance</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">2 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want to visualise the Exited class distribution so that the ML Engineer receives a quantified imbalance signal before choosing a modelling strategy."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Bar chart + pie chart of Exited counts rendered and visible in notebook output</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Numbers confirmed in markdown: Stayed=7963 (79.6%), Churned=2037 (20.4%), ratio=3.9:1</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown insight: "Imbalance &gt;2:1 → SMOTE on X_train required; stratify=y mandatory for all splits"</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown note: "accuracy alone is misleading — a model predicting all-0 scores 79.6%. Use F1 + ROC-AUC as primary metrics"</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> ML Engineer explicitly acknowledges in review: "SMOTE confirmed, accuracy dropped as primary metric, ROC-AUC adopted."</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← DE-02</span><span class="dep-pill produces">produces → ML-01</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-de05">
+  <div class="story-head" onclick="tog('s-de05')">
+    <span class="story-id" style="background:#E8F5E9;color:#1B5E20">DE-05</span>
+    <span class="story-headline">Deliver visual insight pack (4 EDA plots)</span>
+    <span class="story-meta"><div class="prio prio-med"></div><span class="sp-badge">3 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want to produce four EDA visualisations so that the ML Engineer can make informed feature-selection and modelling decisions backed by data evidence."</div>
+    <div class="section-label">Acceptance criteria — 4 required plots</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Plot 1 · Numeric distributions: overlapping histograms of CreditScore, Age, Tenure, Balance, NumOfProducts, EstimatedSalary split by Exited. Insight documented: Age 40–60 separates strongly.</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Plot 2 · Churn rate by category: bar charts for Geography and Gender. Insight: Germany 32% vs France/Spain 16%; Female 25% vs Male 16%.</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Plot 3 · Pearson correlation heatmap (numeric only, identifiers excluded). Insight: Age has highest r with Exited (0.29). No multicollinearity pair &gt;0.7 — no feature removal needed.</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Plot 4 · Boxplots of Age and Balance by Exited. Insight: high-balance churners exist — counter-intuitive, flag for business interpretation in ML-07.</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Each plot has a title, axis labels, and a 1–2 sentence markdown insight below it</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> All 4 plots render with visible output and insights. ML Engineer reviews and confirms: "EDA insights received and understood — proceeding to modelling."</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← DE-03, DE-04</span><span class="dep-pill produces">produces → ML-01, ML-07</span></div>
+  </div>
+</div>
+
+<div class="epic-divider">Epic 3 · Preprocessing &amp; data engineering pipeline</div>
+
+<div class="epic-banner" style="background:#F3E5F5;border-color:#E1BEE7">
+  <div class="epic-label" style="color:#4A148C">Epic 3</div>
+  <div class="epic-title">Preprocessing &amp; data engineering pipeline</div>
+  <div class="epic-sub">Role: Data Engineer · Outcome: leakage-free processed arrays handed off to ML Engineer · Stories DE-06 → DE-08</div>
+  <div class="tag-row"><span class="tag tag-de">Data Engineer</span><span class="tag tag-both">Handoff gate</span></div>
+</div>
+
+<div class="story-card" id="s-de06">
+  <div class="story-head" onclick="tog('s-de06')">
+    <span class="story-id" style="background:#F3E5F5;color:#4A148C">DE-06</span>
+    <span class="story-headline">Build leakage-free three-way stratified split</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">3 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want to split the data into Train (64%) / Validation (16%) / Test (20%) with stratification and a fixed seed so that the ML Engineer has reproducible, representative sets for modelling and the test set remains untouched."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Drop RowNumber, CustomerId, Surname before any split — confirmed with <span class="ac-code">df_clean.shape == (10000, 11)</span></span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Split 1: <span class="ac-code">train_test_split(X, y, test_size=0.20, stratify=y, random_state=42)</span> → X_temp (8000) + X_test (2000)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Split 2: <span class="ac-code">train_test_split(X_temp, y_temp, test_size=0.20, stratify=y_temp, random_state=42)</span> → X_train (6400) + X_val (1600)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Verification cell confirms each set has ~20% churn rate (±0.5%) — stratification worked</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown comment locks the test set: "X_test / y_test are now frozen — next use is Block 10 final evaluation only"</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Running the cell twice with the same seed produces identical index sets</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> Split summary table is printed (Train/Val/Test rows, counts, churn rates). Team verifies class balance is preserved. Test set variable is never referenced again until Block 10.</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← DE-03</span><span class="dep-pill produces">produces → DE-07</span><span class="dep-pill blocks">blocks ML until done</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-de07">
+  <div class="story-head" onclick="tog('s-de07')">
+    <span class="story-id" style="background:#F3E5F5;color:#4A148C">DE-07</span>
+    <span class="story-headline">Build and apply the encoding + scaling pipeline</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">5 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want to build a ColumnTransformer pipeline that scales numeric features and encodes categoricals so that the ML Engineer receives fully numeric, leakage-free feature matrices."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">ColumnTransformer contains: (1) StandardScaler on 6 numeric cols, (2) OneHotEncoder(drop='first', handle_unknown='ignore') on Geography + Gender, (3) remainder='passthrough' for HasCrCard + IsActiveMember</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text"><span class="ac-code">preprocessor.fit_transform(X_train)</span> only — scaler learns mean/std from X_train exclusively</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text"><span class="ac-code">preprocessor.transform(X_val)</span> and <span class="ac-code">preprocessor.transform(X_test)</span> — NO re-fit on val or test</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Output DataFrames have 11 named columns: 6 numeric + Geography_Germany + Geography_Spain + Gender_Male + HasCrCard + IsActiveMember</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">No NaN in any processed array — confirmed with <span class="ac-code">X_train_df.isnull().sum().sum() == 0</span></span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown documents why drop='first': "avoids dummy variable trap — France becomes baseline category"</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> Three processed DataFrames exist: X_train_df, X_val_df, X_test_df — all shape (N, 11), fully numeric, column names documented. ML Engineer confirms receipt.</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← DE-06</span><span class="dep-pill produces">produces → DE-08</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-de08">
+  <div class="story-head" onclick="tog('s-de08')">
+    <span class="story-id" style="background:#F3E5F5;color:#4A148C">DE-08</span>
+    <span class="story-headline">Apply SMOTE to balance the training set</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">3 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As a Data Engineer, I want to apply SMOTE to X_train only so that the ML Engineer trains on a balanced class distribution without contaminating validation or test distributions."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">SMOTE applied after preprocessing (on X_train_df, y_train) — never on raw X_train or on val/test</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Before/after counts printed: before ~5109 stayed / ~1291 churned; after ~5109 / ~5109 (balanced)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text"><span class="ac-code">SMOTE(sampling_strategy='auto', random_state=42, k_neighbors=5)</span> — parameters documented</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">X_val_df and X_test_df remain at original 80/20 distribution — confirmed with <span class="ac-code">y_val.mean()</span> ~0.20</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown explains SMOTE mechanism: "creates synthetic minority samples along KNN line segments — does not duplicate real data"</span></li>
+    </ul>
+
+    <div class="handoff-banner">
+      <strong>DE handoff gate — Epic 3 exit</strong><br>
+      Data Engineer delivers to ML Engineer: X_train_smote (balanced, ~10218 rows), y_train_smote, X_val_df (1600 rows, 80/20), y_val, X_test_df (2000 rows, LOCKED), y_test (LOCKED), all_feature_names (11 cols). All discussion items below must be resolved before ML Engineer proceeds.
+    </div>
+    <div class="dep-row"><span class="dep-pill needs">needs ← DE-07</span><span class="dep-pill produces">produces → ML-01 through ML-07</span><span class="dep-pill blocks">gates all ML epics</span></div>
+  </div>
+</div>
+
+<div class="epic-divider">Epic 4 · Modelling, evaluation &amp; insights</div>
+
+<div class="epic-banner" style="background:#FFF3E0;border-color:#FFE0B2">
+  <div class="epic-label" style="color:#BF360C">Epic 4</div>
+  <div class="epic-title">Modelling, evaluation &amp; insights</div>
+  <div class="epic-sub">Role: ML Engineer · Starts after DE-08 handoff gate is cleared · Stories ML-01 → ML-07</div>
+  <div class="tag-row"><span class="tag tag-ml">ML Engineer</span></div>
+</div>
+
+<div class="story-card" id="s-ml01">
+  <div class="story-head" onclick="tog('s-ml01')">
+    <span class="story-id" style="background:#FFF3E0;color:#BF360C">ML-01</span>
+    <span class="story-headline">Compare baseline models on validation set</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">5 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As an ML Engineer, I want to train at least five algorithms on the balanced training set and compare their performance on the validation set so that model selection is evidence-based, not arbitrary."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Minimum 5 models trained: Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost or LightGBM</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Each model trained on X_train_smote — never on X_val or X_test</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Results table printed: Model, Accuracy, F1_Binary, F1_Macro, Recall, Precision, ROC_AUC, Time_s — sorted by ROC-AUC desc</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown justifies model selection: "Random Forest selected — highest AUC with native feature importance"</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">All models use class_weight='balanced' or scale_pos_weight to handle residual imbalance on val set</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> Results table committed with visible output. Best model name recorded in a variable <span class="ac-code">BEST_MODEL_NAME</span> for traceability through remaining blocks.</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← DE-08</span><span class="dep-pill produces">produces → ML-02</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-ml02">
+  <div class="story-head" onclick="tog('s-ml02')">
+    <span class="story-id" style="background:#FFF3E0;color:#BF360C">ML-02</span>
+    <span class="story-headline">Tune selected model with GridSearchCV</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">5 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As an ML Engineer, I want to tune the selected model's hyperparameters using cross-validation on the training set so that the final model is optimised without leaking validation data into the tuning process."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">GridSearchCV uses <span class="ac-code">StratifiedKFold(n_splits=5, shuffle=True, random_state=42)</span> — folds from X_train_smote only</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Param grid for RF: n_estimators ∈ {100,200}, max_depth ∈ {None,10,20}, min_samples_leaf ∈ {1,5}</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Scoring = 'roc_auc' — primary optimisation target</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text"><span class="ac-code">best_params_</span> and <span class="ac-code">best_score_</span> printed and documented in markdown</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Tuned model evaluated on X_val_df — val ROC-AUC, F1, Recall printed</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">X_test never referenced in this block — confirmed by code review</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> <span class="ac-code">best_rf</span> variable exists with fitted best estimator. Validation metrics documented. No test set access recorded.</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← ML-01</span><span class="dep-pill produces">produces → ML-03</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-ml03">
+  <div class="story-head" onclick="tog('s-ml03')">
+    <span class="story-id" style="background:#FFF3E0;color:#BF360C">ML-03</span>
+    <span class="story-headline">Final evaluation on the locked test set (one-time)</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">3 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As an ML Engineer, I want to evaluate the tuned model exactly once on the held-out test set so that the reported metrics represent an unbiased estimate of real-world performance."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Test evaluation cell called exactly once — cell has markdown header: "FINAL TEST EVALUATION — run once only"</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Metrics printed: Accuracy, F1 Binary, F1 Macro, Recall, Precision, ROC-AUC</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Confusion matrix heatmap rendered with TP, FP, TN, FN labelled</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">ROC curve rendered with AUC value in legend and random-classifier diagonal shown</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">FN count (missed churners) computed and printed: "silent leaver segment = N customers"</span></li>
+    </ul>
+    <div class="dod-box" style="margin-top:8px"><strong>Done when:</strong> Test metrics and both plots are visible in committed notebook. Markdown states: "These are final results — no further model changes permitted after viewing these."</div>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← ML-02</span><span class="dep-pill produces">produces → ML-04, ML-05</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-ml04">
+  <div class="story-head" onclick="tog('s-ml04')">
+    <span class="story-id" style="background:#FFF3E0;color:#BF360C">ML-04</span>
+    <span class="story-headline">Feature importance analysis and ranking</span>
+    <span class="story-meta"><div class="prio prio-med"></div><span class="sp-badge">2 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As an ML Engineer, I want to extract and visualise feature importances so that the business can understand which customer attributes drive churn and prioritise retention actions."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Horizontal bar chart of top 10–11 features by MDI importance — rendered in notebook</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Feature importance DataFrame printed: Feature, Importance columns, sorted descending</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Top 3 features identified in markdown with domain explanation — expected: Age, NumOfProducts, IsActiveMember</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Geography_Germany importance noted separately — quantifies the 32% vs 16% geographic churn gap</span></li>
+    </ul>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← ML-03</span><span class="dep-pill produces">produces → ML-07</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-ml05">
+  <div class="story-head" onclick="tog('s-ml05')">
+    <span class="story-id" style="background:#FFF3E0;color:#BF360C">ML-05</span>
+    <span class="story-headline">Overfitting and underfitting diagnosis</span>
+    <span class="story-meta"><div class="prio prio-med"></div><span class="sp-badge">2 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As an ML Engineer, I want to compare Train / Validation / Test F1 scores so that I can diagnose and communicate the model's generalisation quality to stakeholders."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Three F1 values computed and printed: train F1 (on X_train_smote), val F1 (on X_val_df), test F1 (on X_test_df)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Gap = train_F1 − test_F1 computed. If gap &gt; 0.10: markdown flags overfit and states mitigation. If val_F1 &lt; 0.65: underfit flag</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Markdown explains why SMOTE inflates train F1: "synthetic samples are closer to real minority samples — train F1 on SMOTE data is naturally higher than real-world test"</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Val F1 and Test F1 alignment (within 0.05) confirms no overfitting to validation set</span></li>
+    </ul>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← ML-03</span><span class="dep-pill produces">produces → ML-07 (PDF section 6)</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-ml06">
+  <div class="story-head" onclick="tog('s-ml06')">
+    <span class="story-id" style="background:#FFF3E0;color:#BF360C">ML-06</span>
+    <span class="story-headline">Build COT reusable function library</span>
+    <span class="story-meta"><div class="prio prio-low"></div><span class="sp-badge">3 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As an ML Engineer, I want a block of 7 reusable utility functions (COT cheat sheet) so that any future exam or project can be solved faster by copying components rather than rewriting from scratch."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">7 functions defined with docstrings: cot_missing_report, cot_class_balance, cot_eda_numeric, cot_corr_heatmap, cot_three_way_split, cot_evaluate_models, cot_evaluate_final, cot_feature_importance</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Each function has: USAGE comment, input types, output type, and a demo call</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">All 7 demo calls execute without error in the notebook</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Quick-reference table in markdown: "When to use which function" — one row per function</span></li>
+    </ul>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← ML-03</span></div>
+  </div>
+</div>
+
+<div class="story-card" id="s-ml07">
+  <div class="story-head" onclick="tog('s-ml07')">
+    <span class="story-id" style="background:#FFF3E0;color:#BF360C">ML-07</span>
+    <span class="story-headline">Write 2-page PDF design report</span>
+    <span class="story-meta"><div class="prio prio-high"></div><span class="sp-badge">3 pts</span><span class="chev">▶</span></span>
+  </div>
+  <div class="story-body">
+    <div class="as-a">"As an ML Engineer, I want to deliver a 2-page PDF that explains all design choices and results so that the customer can evaluate the project without reading the notebook."</div>
+    <div class="section-label">Acceptance criteria</div>
+    <ul class="ac-list">
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Page 1 covers: dataset overview, EDA findings, preprocessing decisions (table), model selection strategy (table)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Page 2 covers: final test metrics table, error analysis (FP/FN counts), feature importance top-5, overfit diagnosis, ML vs DL comparison for real-world deployment</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Fits in exactly 2 pages — no overflow onto page 3</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">Includes real-world production recommendation: threshold tuning strategy, retraining cadence, drift monitoring (PSI)</span></li>
+      <li class="ac-item"><span class="ac-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span><span class="ac-text">PDF is machine-readable (not a screenshot) — generated via reportlab or equivalent</span></li>
+    </ul>
+    <div class="dep-row" style="margin-top:8px"><span class="dep-pill needs">needs ← ML-03, ML-04, ML-05</span></div>
+  </div>
+</div>
+
+<div class="epic-divider">Post-DE handoff discussion agenda</div>
+
+<div style="font-size:12.5px;color:var(--color-text-secondary);margin-bottom:10px;line-height:1.6">After DE-08 is complete and before ML-01 begins — the following must be discussed and resolved in the handoff meeting. Click each to expand the talking points.</div>
+
+<div class="discussion-card" id="d1">
+  <div class="disc-head" onclick="togD('d1')">
+    <span class="disc-num" style="background:#E3F2FD;color:#0D47A1">D1</span>
+    <span>Confirm SMOTE strategy and imbalance threshold</span>
+  </div>
+  <div class="disc-body">
+    <p><strong>Question for DE:</strong> The class ratio is 3.9:1. SMOTE was applied with sampling_strategy='auto' which balances to 50/50. Should we instead target a softer ratio (e.g. 60/40) to better reflect real-world distribution in training?</p>
+    <p><strong>Talking points:</strong> 50/50 maximises recall (catches more churners) but may reduce precision (more false alarms). A 70/30 ratio is a common compromise. Decision should be aligned with bank's cost model: is a missed churner more costly than a false retention offer?</p>
+    <p><strong>Decision needed:</strong> Confirm SMOTE target ratio before ML-01 begins. Document in notebook as a parameter.</p>
+    <button class="ask-btn" onclick="sendPrompt('What SMOTE sampling ratio should we use for the Bank Churn model given the 3.9:1 imbalance and the business cost of false negatives vs false positives? ↗')">Discuss with AI ↗</button>
+  </div>
+</div>
+
+<div class="discussion-card" id="d2">
+  <div class="disc-head" onclick="togD('d2')">
+    <span class="disc-num" style="background:#E8F5E9;color:#1B5E20">D2</span>
+    <span>Validate encoding choices for Geography and Gender</span>
+  </div>
+  <div class="disc-body">
+    <p><strong>Question for DE:</strong> Geography was encoded with OHE drop='first' (France as baseline). Was this choice reviewed against the EDA finding that Germany has 2× the churn rate of France? Should Germany instead be the baseline to make its effect more directly readable?</p>
+    <p><strong>Talking points:</strong> The choice of baseline category in OHE affects coefficient interpretation in Logistic Regression but has zero effect on tree-based models (RF, XGBoost). Since RF was selected, the baseline choice is mathematically irrelevant — but document the decision for future LR interpretability.</p>
+    <p><strong>Decision needed:</strong> Confirm drop='first' (alphabetical baseline = France) is acceptable. If LR interpretability is required, re-encode with Germany as reference.</p>
+    <button class="ask-btn" onclick="sendPrompt('Does the choice of OneHotEncoder baseline category (drop=first) affect Random Forest performance, and when does it matter for model interpretability? ↗')">Discuss with AI ↗</button>
+  </div>
+</div>
+
+<div class="discussion-card" id="d3">
+  <div class="disc-head" onclick="togD('d3')">
+    <span class="disc-num" style="background:#F3E5F5;color:#4A148C">D3</span>
+    <span>Discuss zero-balance customers in the dataset</span>
+  </div>
+  <div class="disc-body">
+    <p><strong>Finding from DE-02:</strong> 3,617 customers (36.2%) have Balance = 0.0 exactly. This is not a missing value — it is a valid state (active account, no funds deposited). However it creates a bimodal distribution on Balance.</p>
+    <p><strong>Talking points:</strong> Should Balance=0 customers be flagged with a new binary feature (HasBalance = Balance &gt; 0)? This feature engineering step would capture the bimodal split more cleanly than the raw continuous value. DE should do this if ML Engineer requests it before DE-07 is finalised.</p>
+    <p><strong>Decision needed:</strong> Add HasBalance binary feature (yes/no). If yes, this adds one column to the feature set and must be added to the ColumnTransformer passthrough list.</p>
+    <button class="ask-btn" onclick="sendPrompt('Should we engineer a HasBalance binary feature from the Bank Churn Balance column given that 36% of customers have exactly zero balance? What is the impact on model performance? ↗')">Discuss with AI ↗</button>
+  </div>
+</div>
+
+<div class="discussion-card" id="d4">
+  <div class="disc-head" onclick="togD('d4')">
+    <span class="disc-num" style="background:#FFF3E0;color:#BF360C">D4</span>
+    <span>Clarify primary evaluation metric for model selection</span>
+  </div>
+  <div class="disc-body">
+    <p><strong>Question for ML Engineer:</strong> We are using ROC-AUC as the primary selection metric. However, the business goal is to catch churners before they leave — which is a recall-first objective. Should GridSearchCV scoring be changed to F1 or recall to reflect this?</p>
+    <p><strong>Talking points:</strong> ROC-AUC is threshold-independent and gives the most stable cross-set comparison. However if the bank has a defined intervention budget (e.g. can contact 500 customers per month), precision-at-k becomes the correct metric. The choice should come from the business stakeholder, not the engineer.</p>
+    <p><strong>Decision needed:</strong> Confirm ROC-AUC as scoring metric OR restate as 'f1' / 'recall' if business case demands it. Document the business cost rationale.</p>
+    <button class="ask-btn" onclick="sendPrompt('For the Bank Churn model, should we optimise GridSearchCV for ROC-AUC, F1, or recall — and what does the bank business case imply about the right choice? ↗')">Discuss with AI ↗</button>
+  </div>
+</div>
+
+<div class="discussion-card" id="d5">
+  <div class="disc-head" onclick="togD('d5')">
+    <span class="disc-num" style="background:#FFEBEE;color:#B71C1C">D5</span>
+    <span>Review data leakage audit before ML-01</span>
+  </div>
+  <div class="disc-body">
+    <p><strong>Checklist (DE must confirm each item before ML-01):</strong></p>
+    <p>1. StandardScaler fitted only on X_train — verified by checking scaler.mean_ values match X_train column means, not X_val/X_test<br>
+    2. OneHotEncoder fitted only on X_train — no new categories appeared in X_val or X_test (handle_unknown='ignore' as safety net)<br>
+    3. SMOTE applied after split — not before — confirmed by checking y_val still has original 80/20 distribution<br>
+    4. Test set has zero references in all cells before Block 10 — code review completed<br>
+    5. No feature derived from future data (e.g. "customer churned in next quarter") — not applicable to this dataset but document as clear</p>
+    <p><strong>Decision needed:</strong> DE signs off on all 5 checklist items. ML Engineer receives written confirmation before proceeding to modelling.</p>
+    <button class="ask-btn" onclick="sendPrompt('What are all the ways data leakage can occur in a bank churn ML pipeline and how do we audit for each one before handing off to the ML engineer? ↗')">Discuss with AI ↗</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function tog(id){
+  document.getElementById(id).classList.toggle('open');
+}
+function togD(id){
+  const el=document.getElementById(id);
+  const body=el.querySelector('.disc-body');
+  body.style.display=body.style.display==='block'?'none':'block';
+}
+document.querySelectorAll('.disc-body').forEach(b=>b.style.display='none');
+</script>

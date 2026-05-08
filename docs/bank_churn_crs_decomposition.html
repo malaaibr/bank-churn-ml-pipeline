@@ -1,0 +1,704 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0D2B6E;--blue:#1565C0;--teal:#0F6E56;--orange:#E64A19;--purple:#3C3489;--amber:#854F0B}
+body{font-family:var(--font-sans);background:transparent;padding:0}
+.page{max-width:680px;margin:0 auto;padding:0 0 2rem}
+
+/* ── top banner ── */
+.banner{background:var(--navy);color:#fff;padding:18px 24px;border-radius:var(--border-radius-lg);margin-bottom:16px}
+.banner h1{font-size:17px;font-weight:500;letter-spacing:.3px;margin-bottom:4px}
+.banner p{font-size:12px;color:#90CAF9;line-height:1.5}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.tag-de{background:#1E3A5F;color:#90CAF9}
+.tag-ml{background:#1B3A1F;color:#81C784}
+.tag-lld{background:#3E1F00;color:#FFB74D}
+
+/* ── tab row ── */
+.tab-row{display:flex;gap:0;border-bottom:1.5px solid var(--color-border-tertiary);margin-bottom:0}
+.tab{flex:1;padding:10px 4px;font-size:12.5px;font-weight:500;text-align:center;cursor:pointer;color:var(--color-text-secondary);border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all .15s;user-select:none}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy)}
+.tab:hover:not(.active){background:var(--color-background-secondary)}
+
+/* ── panels ── */
+.panel{display:none;padding:16px 0}
+.panel.active{display:block}
+
+/* ── section card ── */
+.sec{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:12px;overflow:hidden}
+.sec-head{padding:10px 14px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.sec-head:hover{background:var(--color-background-secondary)}
+.sec-body{padding:0 14px 12px;border-top:0.5px solid var(--color-border-tertiary)}
+.collapsed .sec-body{display:none}
+.chevron{margin-left:auto;font-size:11px;color:var(--color-text-tertiary);transition:transform .2s}
+.collapsed .chevron{transform:rotate(-90deg)}
+
+/* ── step list ── */
+.steps{counter-reset:step;margin-top:10px}
+.step{display:grid;grid-template-columns:28px 1fr;gap:0 10px;margin-bottom:10px;align-items:start}
+.step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:2px}
+.step-num.de{background:#E3F2FD;color:#0D2B6E}
+.step-num.ml{background:#E8F5E9;color:#1B5E20}
+.step-num.lld{background:#FFF3E0;color:#E65100}
+.step-title{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.step-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.55;margin-top:3px;grid-column:2}
+
+/* ── kv table ── */
+.kv{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.kv th{text-align:left;padding:5px 8px;background:var(--color-background-secondary);color:var(--color-text-secondary);font-weight:500;font-size:11px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.kv td{padding:5px 8px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+.kv tr:last-child td{border-bottom:none}
+.kv td:first-child{color:var(--color-text-secondary);white-space:nowrap;width:30%}
+.kv td code{font-family:var(--font-mono);font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;color:var(--color-text-primary)}
+
+/* ── pill badge ── */
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;margin:2px 2px 0 0}
+.pill-drop{background:#FFEBEE;color:#B71C1C}
+.pill-enc{background:#E8F5E9;color:#1B5E20}
+.pill-scale{background:#E3F2FD;color:#0D2B6E}
+.pill-smote{background:#FFF8E1;color:#E65100}
+.pill-warn{background:#FFF3E0;color:#BF360C}
+.pill-ok{background:#E8F5E9;color:#1B5E20}
+
+/* ── code block ── */
+.code-block{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;margin-top:8px;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:var(--color-text-primary);overflow-x:auto;white-space:pre}
+.cm{color:#388E3C}
+.ck{color:#1565C0;font-weight:500}
+.cs{color:#E64A19}
+
+/* ── column grid ── */
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.col3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.mini-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;border:0.5px solid var(--color-border-tertiary)}
+.mini-card h4{font-size:12px;font-weight:500;margin-bottom:5px}
+.mini-card p{font-size:11.5px;color:var(--color-text-secondary);line-height:1.5}
+
+/* ── alert ── */
+.alert{border-radius:var(--border-radius-md);padding:8px 12px;margin-top:8px;font-size:12px;line-height:1.5}
+.alert-warn{background:#FFF3E0;border-left:3px solid #FF8F00;color:#5D4037}
+.alert-info{background:#E3F2FD;border-left:3px solid #1565C0;color:#1A237E}
+.alert-ok{background:#E8F5E9;border-left:3px solid #2E7D32;color:#1B5E20}
+.alert-title{font-weight:500;margin-bottom:2px}
+
+/* ── flow diagram ── */
+.flow{display:flex;flex-direction:column;gap:0;margin-top:10px}
+.flow-node{display:flex;align-items:stretch;gap:0}
+.flow-box{flex:1;border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px;border:0.5px solid var(--color-border-tertiary)}
+.flow-arrow{width:24px;display:flex;align-items:center;justify-content:center;color:var(--color-text-tertiary);font-size:16px;flex-shrink:0}
+.flow-side{width:180px;font-size:11.5px;color:var(--color-text-secondary);padding:8px 10px;align-self:center;line-height:1.4;flex-shrink:0}
+.flow-connector{width:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.flow-dot{width:6px;height:6px;border-radius:50%;background:var(--color-border-secondary);margin:1px 0}
+
+/* ── LLD component ── */
+.lld-grid{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.lld-row{display:grid;grid-template-columns:120px 1fr;gap:0;border:0.5px solid var(--color-border-tertiary);border-bottom:none}
+.lld-row:first-child{border-radius:8px 8px 0 0}
+.lld-row:last-child{border-bottom:0.5px solid var(--color-border-tertiary);border-radius:0 0 8px 8px}
+.lld-label{background:var(--color-background-secondary);padding:7px 10px;font-size:11.5px;font-weight:500;color:var(--color-text-secondary);border-right:0.5px solid var(--color-border-tertiary)}
+.lld-val{padding:7px 10px;font-size:12px;color:var(--color-text-primary);line-height:1.5}
+
+/* ── model compare ── */
+.model-row{display:grid;grid-template-columns:110px 48px 48px 48px 1fr;gap:0;border:0.5px solid var(--color-border-tertiary);border-bottom:none;align-items:center;font-size:12px}
+.model-row:first-child{border-radius:8px 8px 0 0;background:var(--color-background-secondary);font-size:11px;font-weight:500;color:var(--color-text-secondary)}
+.model-row:last-child{border-bottom:0.5px solid var(--color-border-tertiary);border-radius:0 0 8px 8px}
+.model-row div{padding:6px 8px;border-right:0.5px solid var(--color-border-tertiary)}
+.model-row div:last-child{border-right:none}
+.star{color:#F9A825;font-size:13px}
+.dot-g{color:#2E7D32}
+.dot-a{color:#F57F17}
+.dot-r{color:#C62828}
+
+/* ── csr box ── */
+.csr-box{border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px}
+.csr-head{padding:10px 14px;font-size:13px;font-weight:500;color:#fff}
+.csr-head.de{background:#0D2B6E}
+.csr-head.ml{background:#1B5E20}
+.csr-head.lld{background:#BF360C}
+.csr-body{padding:12px 14px;border:0.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)}
+</style>
+
+<div class="page">
+<h2 class="sr-only">Bank Churn Customer Requirements Specification — Data Engineer and ML Engineer decomposition with LLD</h2>
+
+<!-- BANNER -->
+<div class="banner">
+  <h1>Bank Churn Prediction — CRS Decomposition & LLD</h1>
+  <p>Customer Requirements Specification broken down per role · Bank_Churn_Modelling.csv · 10,000 rows · Binary target: Exited</p>
+  <div class="tag-row">
+    <span class="tag tag-de">Data Engineer</span>
+    <span class="tag tag-ml">ML Engineer</span>
+    <span class="tag tag-lld">Low-Level Design</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-row">
+  <div class="tab active" onclick="switchTab('crs')">CRS Analysis</div>
+  <div class="tab" onclick="switchTab('de')">Data Engineer</div>
+  <div class="tab" onclick="switchTab('ml')">ML Engineer</div>
+  <div class="tab" onclick="switchTab('lld')">LLD Blueprints</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  TAB 1 — CRS ANALYSIS
+═══════════════════════════════════════════ -->
+<div id="tab-crs" class="panel active">
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>1 — Customer problem statement (verbatim decomposition)</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <table class="kv">
+        <tr><th>Requirement keyword</th><th>What it actually means</th><th>Who owns it</th></tr>
+        <tr><td>"preferred model or algorithm"</td><td>No fixed algorithm — must justify choice with validation data</td><td>ML Engineer</td></tr>
+        <tr><td>"yields the best Test results"</td><td>Optimize for Test ROC-AUC or F1; not just accuracy</td><td>ML Engineer</td></tr>
+        <tr><td>"Train, Validation, Test"</td><td>3 separate, non-overlapping sets; not just 2</td><td>Both</td></tr>
+        <tr><td>"Test dataset should stay untouched"</td><td>No fitting, no tuning, no peeking until final eval</td><td>Both (enforced in code)</td></tr>
+        <tr><td>"deliver a python notebook"</td><td>Runnable .ipynb with clear cells, markdown, outputs</td><td>ML Engineer</td></tr>
+        <tr><td>"2 page PDF"</td><td>Design choices + results; fits in exactly 2 pages</td><td>ML Engineer</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>2 — Rubric breakdown: 8 grading criteria mapped to roles</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <table class="kv" style="margin-top:8px">
+        <tr><th>#</th><th>Criterion</th><th>Role</th><th>Output / Evidence</th></tr>
+        <tr><td>R1</td><td>Load & inspect dataset; identify target; shape/types/missing/class balance</td><td>Data Engineer</td><td>Block 2 in notebook — head, dtypes, missing_report, class balance table</td></tr>
+        <tr><td>R2</td><td>Three splits; test untouched; reproducible seed; stratification</td><td>Data Engineer</td><td>Block 5 — train_test_split ×2, stratify=y, random_state=42</td></tr>
+        <tr><td>R3</td><td>Missing values, encoding, scaling; no leakage; fit on train only; pipelines</td><td>Data Engineer</td><td>Block 6 — ColumnTransformer + StandardScaler + OHE</td></tr>
+        <tr><td>R4</td><td>Reasonable algorithm; compare multiple or justify one; use validation for tuning</td><td>ML Engineer</td><td>Block 8 — 5-model comparison table on val set</td></tr>
+        <tr><td>R5</td><td>Use val results to pick hyperparameters; do not tune on test</td><td>ML Engineer</td><td>Block 9 — GridSearchCV with StratifiedKFold on X_train_smote</td></tr>
+        <tr><td>R6</td><td>Evaluate once on test; accuracy/F1/ROC-AUC; confusion matrix</td><td>ML Engineer</td><td>Block 10 — final eval function, CM plot, ROC curve</td></tr>
+        <tr><td>R7</td><td>Interpret results; discuss overfit/underfit; feature importance</td><td>ML Engineer</td><td>Block 11 — fi bar chart, gap analysis (train vs val vs test F1)</td></tr>
+        <tr><td>R8</td><td>Clean, runnable notebook with comments/markdown</td><td>Both</td><td>All blocks use markdown headers + inline # comments</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>3 — Dataset contract (Bank_Churn_Modelling.csv)</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <table class="kv" style="margin-top:8px">
+        <tr><th>Column</th><th>Type</th><th>Role</th><th>Action</th></tr>
+        <tr><td><code>RowNumber</code></td><td>int</td><td>Admin ID</td><td><span class="pill pill-drop">DROP</span></td></tr>
+        <tr><td><code>CustomerId</code></td><td>int</td><td>Admin ID</td><td><span class="pill pill-drop">DROP</span></td></tr>
+        <tr><td><code>Surname</code></td><td>str</td><td>Admin ID</td><td><span class="pill pill-drop">DROP</span></td></tr>
+        <tr><td><code>CreditScore</code></td><td>int</td><td>Numeric feature</td><td><span class="pill pill-scale">SCALE</span></td></tr>
+        <tr><td><code>Geography</code></td><td>str (3 categories)</td><td>Nominal categorical</td><td><span class="pill pill-enc">OHE drop-first</span></td></tr>
+        <tr><td><code>Gender</code></td><td>str (2 categories)</td><td>Binary categorical</td><td><span class="pill pill-enc">OHE drop-first</span></td></tr>
+        <tr><td><code>Age</code></td><td>int</td><td>Numeric feature</td><td><span class="pill pill-scale">SCALE</span></td></tr>
+        <tr><td><code>Tenure</code></td><td>int</td><td>Numeric feature</td><td><span class="pill pill-scale">SCALE</span></td></tr>
+        <tr><td><code>Balance</code></td><td>float</td><td>Numeric feature</td><td><span class="pill pill-scale">SCALE</span></td></tr>
+        <tr><td><code>NumOfProducts</code></td><td>int</td><td>Discrete numeric</td><td><span class="pill pill-scale">SCALE</span></td></tr>
+        <tr><td><code>HasCrCard</code></td><td>0/1</td><td>Binary flag</td><td>passthrough</td></tr>
+        <tr><td><code>IsActiveMember</code></td><td>0/1</td><td>Binary flag</td><td>passthrough</td></tr>
+        <tr><td><code>EstimatedSalary</code></td><td>float</td><td>Numeric feature</td><td><span class="pill pill-scale">SCALE</span></td></tr>
+        <tr><td><code>Exited</code></td><td>0/1</td><td><b>TARGET</b></td><td>y vector</td></tr>
+      </table>
+      <div class="alert alert-warn" style="margin-top:10px">
+        <div class="alert-title">Class imbalance detected</div>
+        79.6% Stayed (0) vs 20.4% Churned (1) → ratio 3.9:1 → SMOTE required on X_train only after split
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+  TAB 2 — DATA ENGINEER
+═══════════════════════════════════════════ -->
+<div id="tab-de" class="panel">
+
+  <div class="alert alert-info" style="margin-bottom:12px">
+    <div class="alert-title">Data Engineer mandate</div>
+    Receive Bank_Churn_Modelling.csv → produce clean, leakage-free, reproducible processed arrays for the ML Engineer. You own steps 1–7 below.
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>Phase 1 — Data ingestion & health check</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num de">1</div>
+          <div class="step-title">Load & verify the file</div>
+          <div class="step-desc">Read CSV with pandas. Verify shape is (10000, 14). Print dtypes — 12 numeric, 2 string (Geography, Gender, Surname). Confirm no parsing errors (no NaN in numeric columns from bad parse).</div>
+        </div>
+        <div class="code-block"><span class="ck">df</span> = pd.read_csv(<span class="cs">'Bank_Churn_Modelling.csv'</span>)
+<span class="ck">assert</span> df.shape == (10000, 14), <span class="cs">"shape mismatch"</span>
+<span class="ck">print</span>(df.dtypes)  <span class="cm"># 12 int/float, 2 object</span></div>
+
+        <div class="step" style="margin-top:10px">
+          <div class="step-num de">2</div>
+          <div class="step-title">Missing value audit</div>
+          <div class="step-desc">Run missing_report(df). Expected result: zero missing values. Document this — it means no imputation needed, but you still build the pipeline-ready structure for reproducibility.</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num de">3</div>
+          <div class="step-title">Duplicate row check</div>
+          <div class="step-desc">df.duplicated().sum() — expected 0. If duplicates exist, drop with df.drop_duplicates(). Document count before/after.</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num de">4</div>
+          <div class="step-title">Target distribution audit</div>
+          <div class="step-desc">y.value_counts() + value_counts(normalize=True). Document 79.6%/20.4% split. Compute imbalance ratio = 3.9:1. Flag need for SMOTE. This determines whether stratify=y is mandatory (it is).</div>
+        </div>
+
+        <div class="step">
+          <div class="step-num de">5</div>
+          <div class="step-title">Column role classification</div>
+          <div class="step-desc">Classify every column: DROP (identifiers), TARGET, NUMERIC_CONTINUOUS, NUMERIC_DISCRETE, BINARY_FLAG, NOMINAL_CATEGORICAL. This classification drives every preprocessing decision downstream.</div>
+        </div>
+        <div class="col3">
+          <div class="mini-card"><h4>DROP (3)</h4><p>RowNumber, CustomerId, Surname — admin IDs with zero predictive value</p></div>
+          <div class="mini-card"><h4>NUMERIC (6)</h4><p>CreditScore, Age, Tenure, Balance, NumOfProducts, EstimatedSalary → StandardScaler</p></div>
+          <div class="mini-card"><h4>CATEGORICAL (2)</h4><p>Geography (3 classes), Gender (2 classes) → OneHotEncoder</p></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>Phase 2 — EDA for the ML Engineer (visual deliverables)</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num de">6</div>
+          <div class="step-title">Class distribution plot</div>
+          <div class="step-desc">Bar + pie chart of Exited. Key finding to hand off: 79.6/20.4 split → SMOTE needed. Recommend using class_weight='balanced' as fallback if SMOTE not applied.</div>
+        </div>
+        <div class="step">
+          <div class="step-num de">7</div>
+          <div class="step-title">Numeric distributions by target</div>
+          <div class="step-desc">Overlapping histograms for each numeric feature split by Exited=0 vs Exited=1. Key deliverable to ML Engineer: Age and Balance show strongest separation — these should be top features.</div>
+        </div>
+        <div class="step">
+          <div class="step-num de">8</div>
+          <div class="step-title">Categorical churn rates</div>
+          <div class="step-desc">Bar chart of churn rate by Geography and Gender. Hand off: Germany churn 32% vs France/Spain 16%. Female churn 25% vs Male 16%. Both categorical features are informative — encode them.</div>
+        </div>
+        <div class="step">
+          <div class="step-num de">9</div>
+          <div class="step-title">Pearson correlation heatmap</div>
+          <div class="step-desc">Numeric only (exclude identifiers). Check for multicollinearity. Hand off finding: Age has highest correlation with Exited (r=0.29). No severe multicollinearity pair (all r &lt; 0.7). No feature removal needed.</div>
+        </div>
+        <div class="step">
+          <div class="step-num de">10</div>
+          <div class="step-title">Outlier check (visual)</div>
+          <div class="step-desc">Boxplots for Age, Balance, CreditScore. Balance has customers with 0 balance — valid (account open but empty). Age range 18–92 — no impossible values. No removals needed; note this for the PDF.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>Phase 3 — Preprocessing pipeline (leakage-free)</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="alert alert-warn">
+        <div class="alert-title">Golden rule: fit_transform on X_train only</div>
+        All transformers (StandardScaler, OHE) learn statistics from X_train exclusively. X_val and X_test are only transformed — never fitted. Violating this leaks test distribution into training.
+      </div>
+
+      <div class="flow" style="margin-top:12px">
+        <div class="flow-node">
+          <div class="flow-box" style="background:#E3F2FD;border-color:#90CAF9">
+            <strong>Step 1 — Drop identifiers</strong><br>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Remove RowNumber, CustomerId, Surname before any split. These columns have unique values per row — including them would cause the model to memorize IDs.</span>
+          </div>
+        </div>
+        <div class="flow-node" style="justify-content:center;padding:3px 0"><span style="color:var(--color-text-tertiary);font-size:18px">↓</span></div>
+        <div class="flow-node">
+          <div class="flow-box" style="background:#E8F5E9;border-color:#A5D6A7">
+            <strong>Step 2 — Define X / y</strong><br>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">X = all columns except Exited (10 features after drop). y = Exited column. Both remain as DataFrames/Series at this stage.</span>
+          </div>
+        </div>
+        <div class="flow-node" style="justify-content:center;padding:3px 0"><span style="color:var(--color-text-tertiary);font-size:18px">↓</span></div>
+        <div class="flow-node">
+          <div class="flow-box" style="background:#FFF3E0;border-color:#FFCC80">
+            <strong>Step 3 — Three-way stratified split</strong><br>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Split 1: X→X_temp (80%) + X_test (20%), stratify=y, seed=42. Split 2: X_temp→X_train (64%) + X_val (16%), stratify=y_temp, seed=42. Lock X_test immediately.</span>
+          </div>
+        </div>
+        <div class="flow-node" style="justify-content:center;padding:3px 0"><span style="color:var(--color-text-tertiary);font-size:18px">↓</span></div>
+        <div class="flow-node">
+          <div class="flow-box" style="background:#F3E5F5;border-color:#CE93D8">
+            <strong>Step 4 — Build ColumnTransformer</strong><br>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Two transformers: (1) StandardScaler on 6 numeric cols. (2) OneHotEncoder(drop='first') on Geography, Gender. remainder='passthrough' keeps HasCrCard, IsActiveMember unchanged.</span>
+          </div>
+        </div>
+        <div class="flow-node" style="justify-content:center;padding:3px 0"><span style="color:var(--color-text-tertiary);font-size:18px">↓</span></div>
+        <div class="flow-node">
+          <div class="flow-box" style="background:#E8EAF6;border-color:#9FA8DA">
+            <strong>Step 5 — Fit on X_train, transform all</strong><br>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">preprocessor.fit_transform(X_train) → X_train_processed. preprocessor.transform(X_val) → X_val_processed. preprocessor.transform(X_test) → X_test_processed.</span>
+          </div>
+        </div>
+        <div class="flow-node" style="justify-content:center;padding:3px 0"><span style="color:var(--color-text-tertiary);font-size:18px">↓</span></div>
+        <div class="flow-node">
+          <div class="flow-box" style="background:#FFF8E1;border-color:#FFE082">
+            <strong>Step 6 — SMOTE on X_train only</strong><br>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">SMOTE(random_state=42).fit_resample(X_train_df, y_train) → X_train_smote, y_train_smote. Result: balanced 50/50 classes. X_val and X_test remain at real 80/20 distribution.</span>
+          </div>
+        </div>
+        <div class="flow-node" style="justify-content:center;padding:3px 0"><span style="color:var(--color-text-tertiary);font-size:18px">↓</span></div>
+        <div class="flow-node">
+          <div class="flow-box" style="background:#E0F7FA;border-color:#80DEEA">
+            <strong>Step 7 — Reconstruct column names</strong><br>
+            <span style="font-size:11.5px;color:var(--color-text-secondary)">Get OHE feature names via get_feature_names_out(). Final feature list: 6 numeric + 3 OHE columns (Geography_Germany, Geography_Spain, Gender_Male) + 2 binary = 11 features.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-ok" style="margin-top:10px">
+        <div class="alert-title">DE handoff to ML Engineer</div>
+        Deliver: X_train_smote, y_train_smote, X_val_df, y_val, X_test_df, y_test, all_feature_names. Test set locked. All preprocessing fitted on train only. Documented in notebook Block 2–7.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+  TAB 3 — ML ENGINEER
+═══════════════════════════════════════════ -->
+<div id="tab-ml" class="panel">
+
+  <div class="alert alert-info" style="margin-bottom:12px">
+    <div class="alert-title">ML Engineer mandate</div>
+    Receive processed arrays from DE → train models → tune on validation → evaluate once on test → report findings + insights.
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>Phase 4 — Model selection strategy</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+
+      <div class="alert alert-info" style="margin-bottom:10px">
+        <div class="alert-title">Why multiple models?</div>
+        The customer requirement says "preferred model or algorithm that yields the best Test results" — this means you must justify your choice. Comparing several models on the validation set is the evidence base for that justification.
+      </div>
+
+      <div style="margin-top:10px">
+        <div class="model-row">
+          <div>Model</div><div style="text-align:center">Speed</div><div style="text-align:center">AUC</div><div style="text-align:center">Interpret</div><div>Use case fit</div>
+        </div>
+        <div class="model-row">
+          <div>Logistic Regression</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div>Baseline; regulatory explainability; linear separability only</div>
+        </div>
+        <div class="model-row">
+          <div>Decision Tree</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div>Fully interpretable tree rules; prone to overfit without max_depth</div>
+        </div>
+        <div class="model-row">
+          <div>Random Forest ★</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div>Best balance of accuracy + fi + robustness for 10k tabular rows</div>
+        </div>
+        <div class="model-row">
+          <div>Gradient Boosting</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div>Strong but slower; sequential trees harder to tune</div>
+        </div>
+        <div class="model-row">
+          <div>XGBoost / LightGBM</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div style="text-align:center" class="dot-g">●●●</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div>Best raw performance; scale_pos_weight handles imbalance natively</div>
+        </div>
+        <div class="model-row" style="border-bottom:0.5px solid var(--color-border-tertiary)">
+          <div>Neural Network</div>
+          <div style="text-align:center" class="dot-r">●</div>
+          <div style="text-align:center" class="dot-a">●●</div>
+          <div style="text-align:center" class="dot-r">●</div>
+          <div>Overkill for 10k rows; no advantage over tree ensembles here</div>
+        </div>
+      </div>
+
+      <div class="alert alert-ok" style="margin-top:10px">
+        <div class="alert-title">Selection conclusion</div>
+        Random Forest selected as primary model — best tradeoff of AUC, interpretability (native feature importances), and suitability for 10k-row tabular dataset. XGBoost is equivalent alternative.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>Phase 5 — Hyperparameter tuning protocol</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num ml">1</div>
+          <div class="step-title">Define search space (Random Forest)</div>
+          <div class="step-desc">n_estimators ∈ {100, 200} — more trees = better stability. max_depth ∈ {None, 10, 20} — depth controls overfitting. min_samples_leaf ∈ {1, 5} — regularization on leaf size.</div>
+        </div>
+        <div class="step">
+          <div class="step-num ml">2</div>
+          <div class="step-title">Use StratifiedKFold CV=5, not the val set</div>
+          <div class="step-desc">GridSearchCV with cv=StratifiedKFold(5) on X_train_smote. Do NOT pass X_val to GridSearchCV — that would contaminate the val set. The CV folds come from X_train only.</div>
+        </div>
+        <div class="step">
+          <div class="step-num ml">3</div>
+          <div class="step-title">Score on ROC-AUC</div>
+          <div class="step-desc">scoring='roc_auc' in GridSearchCV. ROC-AUC is threshold-independent and robust to imbalance. F1 is the fallback metric if AUC is similar across candidates.</div>
+        </div>
+        <div class="step">
+          <div class="step-num ml">4</div>
+          <div class="step-title">Extract best estimator, evaluate on X_val</div>
+          <div class="step-desc">best_rf = grid_search.best_estimator_. Report val ROC-AUC, F1, Recall, Precision. This is the one and only model that proceeds to final test evaluation.</div>
+        </div>
+      </div>
+      <div class="alert alert-warn" style="margin-top:6px">
+        <div class="alert-title">Critical: test set must not influence model selection</div>
+        If you look at test scores during tuning and use them to pick between candidates — that is data leakage. All tuning decisions must be based only on cross-validation within X_train_smote.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>Phase 6 — Final evaluation & metrics interpretation</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <table class="kv" style="margin-top:8px">
+        <tr><th>Metric</th><th>Formula</th><th>Why it matters for churn</th></tr>
+        <tr><td>Accuracy</td><td>(TP+TN)/N</td><td>Misleading with 80/20 imbalance — a model predicting all-0 gets 80% "for free"</td></tr>
+        <tr><td>ROC-AUC</td><td>Area under TPR vs FPR curve</td><td>Threshold-independent; measures ranking quality; primary metric</td></tr>
+        <tr><td>F1 Binary</td><td>2×P×R/(P+R)</td><td>Balances catching churners (recall) vs false alarms (precision); secondary metric</td></tr>
+        <tr><td>Recall (Churn)</td><td>TP/(TP+FN)</td><td>Of real churners, % caught → high recall = fewer missed → less revenue loss</td></tr>
+        <tr><td>Precision (Churn)</td><td>TP/(TP+FP)</td><td>Of flagged churners, % correct → low precision = wasted retention budget</td></tr>
+        <tr><td>Confusion Matrix</td><td>[[TN,FP],[FN,TP]]</td><td>Shows FN count = "silent leavers" the model missed; FP = over-intervention</td></tr>
+      </table>
+
+      <div class="col2" style="margin-top:10px">
+        <div class="mini-card">
+          <h4>Overfitting check</h4>
+          <p>Train F1 − Test F1 gap. If &gt; 0.10 → overfit. Mitigate: increase min_samples_leaf, reduce n_estimators, add max_depth limit.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Underfitting check</h4>
+          <p>Val F1 &lt; 0.65 → underfit. Mitigate: add features, reduce max_depth constraint, try richer model (XGBoost).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head" onclick="toggle(this)">
+      <span>Phase 7 — Feature importance & business insights</span>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="sec-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num ml">1</div>
+          <div class="step-title">Extract and rank feature importances</div>
+          <div class="step-desc">best_rf.feature_importances_ → pandas DataFrame, sort descending. Plot horizontal bar chart (top 10–15). These are Mean Decrease in Impurity (MDI) scores.</div>
+        </div>
+        <div class="step">
+          <div class="step-num ml">2</div>
+          <div class="step-title">Top predictors: Age, NumOfProducts, IsActiveMember</div>
+          <div class="step-desc">Age: older customers (40–60) churn significantly more. NumOfProducts: 3–4 product customers paradoxically churn more (possible mis-sell or product fatigue). IsActiveMember: inactive members have 2x churn rate.</div>
+        </div>
+        <div class="step">
+          <div class="step-num ml">3</div>
+          <div class="step-title">Geographic insight: Germany flag</div>
+          <div class="step-desc">Geography_Germany OHE column shows elevated importance. Germany segment churn rate 32% vs 16% globally — localized retention strategy needed for this market.</div>
+        </div>
+        <div class="step">
+          <div class="step-num ml">4</div>
+          <div class="step-title">Real-world recommendation to bank</div>
+          <div class="step-desc">Prioritize retention campaigns for: (a) customers aged 40–60, (b) inactive members approaching renewal, (c) German market customers, (d) high-balance customers flagged as churn-risk.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+  TAB 4 — LLD BLUEPRINTS
+═══════════════════════════════════════════ -->
+<div id="tab-lld" class="panel">
+
+  <div class="alert alert-info" style="margin-bottom:12px">
+    <div class="alert-title">Low-Level Design scope</div>
+    LLD defines every function signature, parameter, input/output contract, and failure condition for each component. Use as implementation specification.
+  </div>
+
+  <!-- DE LLD -->
+  <div class="csr-box">
+    <div class="csr-head de">DE-LLD-01 · load_and_inspect(filepath) → dict</div>
+    <div class="csr-body">
+      <div class="lld-grid">
+        <div class="lld-row"><div class="lld-label">Input</div><div class="lld-val"><code>filepath: str</code> — path to CSV file</div></div>
+        <div class="lld-row"><div class="lld-label">Output</div><div class="lld-val"><code>dict</code> with keys: df, shape, dtypes, missing_df, target_dist, imbalance_ratio</div></div>
+        <div class="lld-row"><div class="lld-label">Logic</div><div class="lld-val">1. pd.read_csv → assert shape. 2. isnull().sum() → missing report. 3. value_counts(normalize=True) on Exited. 4. Return everything as dict.</div></div>
+        <div class="lld-row"><div class="lld-label">Failure modes</div><div class="lld-val">FileNotFoundError if path wrong. Shape assertion fails if CSV header is malformed. Missing values in numeric cols → raise ValueError.</div></div>
+        <div class="lld-row"><div class="lld-label">Side effects</div><div class="lld-val">None — read-only operation. df returned is a copy.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="csr-box">
+    <div class="csr-head de">DE-LLD-02 · split_data(X, y, test_size, val_frac, seed) → 6-tuple</div>
+    <div class="csr-body">
+      <div class="lld-grid">
+        <div class="lld-row"><div class="lld-label">Inputs</div><div class="lld-val"><code>X: DataFrame</code>, <code>y: Series</code>, <code>test_size=0.20</code>, <code>val_frac=0.20</code>, <code>seed=42</code></div></div>
+        <div class="lld-row"><div class="lld-label">Output</div><div class="lld-val"><code>(X_tr, X_va, X_te, y_tr, y_va, y_te)</code> — 6-tuple of DataFrames/Series</div></div>
+        <div class="lld-row"><div class="lld-label">Algorithm</div><div class="lld-val">Pass 1: train_test_split(X, y, test_size, stratify=y, random_state=seed). Pass 2: train_test_split(X_temp, y_temp, val_frac, stratify=y_temp, random_state=seed)</div></div>
+        <div class="lld-row"><div class="lld-label">Invariants</div><div class="lld-val">len(X_tr)+len(X_va)+len(X_te) == len(X). Each set has same class proportion ±0.5%. All indices reset (drop=True).</div></div>
+        <div class="lld-row"><div class="lld-label">Post-condition</div><div class="lld-val">Caller must not modify X_te / y_te after this call until final evaluation.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="csr-box">
+    <div class="csr-head de">DE-LLD-03 · build_preprocessor(numeric_cols, nominal_cols) → ColumnTransformer</div>
+    <div class="csr-body">
+      <div class="lld-grid">
+        <div class="lld-row"><div class="lld-label">Inputs</div><div class="lld-val"><code>numeric_cols: list[str]</code>, <code>nominal_cols: list[str]</code></div></div>
+        <div class="lld-row"><div class="lld-label">Output</div><div class="lld-val">Unfitted <code>ColumnTransformer</code> instance. Caller calls .fit_transform(X_train).</div></div>
+        <div class="lld-row"><div class="lld-label">Transformers</div><div class="lld-val">('num', StandardScaler(), numeric_cols), ('ohe', OneHotEncoder(drop='first', handle_unknown='ignore', sparse_output=False), nominal_cols), remainder='passthrough'</div></div>
+        <div class="lld-row"><div class="lld-label">Why drop='first'</div><div class="lld-val">Prevents dummy variable trap (perfect multicollinearity) for linear models. With k=3 Geography: creates 2 columns (Germany, Spain); France becomes the baseline.</div></div>
+        <div class="lld-row"><div class="lld-label">Why handle_unknown='ignore'</div><div class="lld-val">If a new Geography value appears at inference time, OHE returns all-zeros instead of raising an error. Production safety.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="csr-box">
+    <div class="csr-head de">DE-LLD-04 · apply_smote(X_train, y_train, seed) → (X_smote, y_smote)</div>
+    <div class="csr-body">
+      <div class="lld-grid">
+        <div class="lld-row"><div class="lld-label">Inputs</div><div class="lld-val"><code>X_train: DataFrame</code> (already preprocessed), <code>y_train: Series</code>, <code>seed=42</code></div></div>
+        <div class="lld-row"><div class="lld-label">Output</div><div class="lld-val"><code>(X_smote: DataFrame, y_smote: Series)</code> — balanced training set</div></div>
+        <div class="lld-row"><div class="lld-label">Algorithm</div><div class="lld-val">SMOTE(sampling_strategy='auto', random_state=seed, k_neighbors=5).fit_resample(X_train, y_train). 'auto' = balance to match majority count.</div></div>
+        <div class="lld-row"><div class="lld-label">Pre-conditions</div><div class="lld-val">X_train must be fully numeric (no str columns). SMOTE must be called AFTER preprocessing. Must NEVER receive X_val or X_test.</div></div>
+        <div class="lld-row"><div class="lld-label">Output contract</div><div class="lld-val">len(y_smote[y_smote==0]) == len(y_smote[y_smote==1]). Total rows = 2 × majority_class_count_in_train.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML LLD -->
+  <div class="csr-box">
+    <div class="csr-head ml">ML-LLD-01 · compare_models(models_dict, X_tr, y_tr, X_va, y_va) → DataFrame</div>
+    <div class="csr-body">
+      <div class="lld-grid">
+        <div class="lld-row"><div class="lld-label">Input</div><div class="lld-val"><code>models_dict: dict[str, sklearn_estimator]</code>, preprocessed train/val arrays</div></div>
+        <div class="lld-row"><div class="lld-label">Output</div><div class="lld-val">DataFrame sorted by ROC-AUC desc. Columns: Model, Accuracy, F1_Binary, F1_Macro, Recall, Precision, ROC_AUC, Time_s</div></div>
+        <div class="lld-row"><div class="lld-label">Loop logic</div><div class="lld-val">For each model: fit(X_tr, y_tr) → predict(X_va) → predict_proba(X_va)[:,1] → compute all metrics → append row.</div></div>
+        <div class="lld-row"><div class="lld-label">Edge cases</div><div class="lld-val">If model lacks predict_proba (SVC with default kernel): ROC_AUC = None, skip from primary ranking. Use decision_function as fallback.</div></div>
+        <div class="lld-row"><div class="lld-label">Side effects</div><div class="lld-val">Each model in models_dict is fitted in-place. Caller retains references to fitted models for subsequent tuning.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="csr-box">
+    <div class="csr-head ml">ML-LLD-02 · tune_model(model, param_grid, X_tr, y_tr, cv_folds, scoring) → best_estimator</div>
+    <div class="csr-body">
+      <div class="lld-grid">
+        <div class="lld-row"><div class="lld-label">Inputs</div><div class="lld-val"><code>model</code>: unfitted estimator, <code>param_grid: dict</code>, <code>X_tr, y_tr</code>: SMOTE-balanced train, <code>cv_folds=5</code>, <code>scoring='roc_auc'</code></div></div>
+        <div class="lld-row"><div class="lld-label">Internal CV</div><div class="lld-val">StratifiedKFold(n_splits=cv_folds, shuffle=True, random_state=42). Passed as cv= to GridSearchCV. The folds are taken from X_tr — X_val is NOT used here.</div></div>
+        <div class="lld-row"><div class="lld-label">Output</div><div class="lld-val">grid_search.best_estimator_ — fitted on full X_tr with best hyperparams. Also logs best_params_ and best_score_.</div></div>
+        <div class="lld-row"><div class="lld-label">Complexity</div><div class="lld-val">O(|param_grid| × cv_folds × train_fit_time). For RF grid with 12 combos × 5 folds = 60 fits. Typical: 2–5 min on CPU.</div></div>
+        <div class="lld-row"><div class="lld-label">Do NOT</div><div class="lld-val">Never pass X_val as the eval set inside GridSearchCV. Never use test set metrics to select among GridSearchCV results.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="csr-box">
+    <div class="csr-head ml">ML-LLD-03 · evaluate_final(model, X_te, y_te) → MetricsBundle</div>
+    <div class="csr-body">
+      <div class="lld-grid">
+        <div class="lld-row"><div class="lld-label">Inputs</div><div class="lld-val">Fitted <code>best_estimator</code>, <code>X_te: DataFrame</code>, <code>y_te: Series</code> — the locked test set</div></div>
+        <div class="lld-row"><div class="lld-label">Output</div><div class="lld-val">Dict with: accuracy, f1_binary, f1_macro, recall, precision, roc_auc, confusion_matrix (2×2 ndarray), classification_report (str)</div></div>
+        <div class="lld-row"><div class="lld-label">Plots</div><div class="lld-val">Confusion matrix heatmap (ConfusionMatrixDisplay). ROC curve (fpr, tpr from roc_curve + fill_between). Both on same figure, 1×2 subplots.</div></div>
+        <div class="lld-row"><div class="lld-label">Call policy</div><div class="lld-val">MUST be called exactly once. Record timestamp of call. If called again, raise RuntimeError("Test set already evaluated — results would be contaminated").</div></div>
+        <div class="lld-row"><div class="lld-label">Error analysis</div><div class="lld-val">Extract FN rows (missed churners): df.iloc[y_te[y_te==1].index][y_pred==0]. Profile age/balance distribution to identify the "silent leaver" segment.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="csr-box">
+    <div class="csr-head lld">LLD-04 · Notebook architecture specification</div>
+    <div class="csr-body">
+      <table class="kv">
+        <tr><th>Block</th><th>Cell type</th><th>Must contain</th><th>Produces</th></tr>
+        <tr><td>Block 1</td><td>Code</td><td>All imports; SEED=42 constant; print(✅)</td><td>All names in scope</td></tr>
+        <tr><td>Block 2</td><td>Markdown + Code</td><td>## header; missing_report(); class balance</td><td>df, shape, missing df</td></tr>
+        <tr><td>Block 3</td><td>Code</td><td>EDA plots; 4 sub-figures min; save/show</td><td>Visual outputs</td></tr>
+        <tr><td>Block 4</td><td>Code</td><td>Drop 3 cols; define X, y; print shapes</td><td>X, y (10 features)</td></tr>
+        <tr><td>Block 5</td><td>Code</td><td>Two train_test_split calls; class balance verify</td><td>X_train, X_val, X_test</td></tr>
+        <tr><td>Block 6</td><td>Code</td><td>ColumnTransformer; fit_transform + transform</td><td>X_*_processed (11 cols)</td></tr>
+        <tr><td>Block 7</td><td>Code</td><td>SMOTE; before/after class counts</td><td>X_train_smote, y_train_smote</td></tr>
+        <tr><td>Block 8</td><td>Code</td><td>5+ models; results_df sorted by AUC</td><td>results_df; fitted models dict</td></tr>
+        <tr><td>Block 9</td><td>Code</td><td>GridSearchCV; best_params_; val metrics</td><td>best_rf (tuned)</td></tr>
+        <tr><td>Block 10</td><td>Code</td><td>Final test eval; CM + ROC plots; error analysis</td><td>test_metrics dict</td></tr>
+        <tr><td>Block 11</td><td>Code + Markdown</td><td>Feature importance chart; overfit gap analysis</td><td>feat_imp_df; business insights</td></tr>
+        <tr><td>Block 12</td><td>Code</td><td>7 reusable COT functions with docstrings</td><td>Portable utility library</td></tr>
+      </table>
+      <div class="alert alert-warn" style="margin-top:8px">
+        <div class="alert-title">Runability requirement</div>
+        Every cell must run top-to-bottom without errors on a fresh kernel. No hidden state between blocks. All paths relative. random_state=SEED used everywhere (not hardcoded 42 scattered across cells).
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    const ids=['crs','de','ml','lld'];
+    t.classList.toggle('active',ids[i]===id);
+  });
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('active',p.id==='tab-'+id);
+  });
+}
+function toggle(head){
+  head.closest('.sec').classList.toggle('collapsed');
+}
+</script>

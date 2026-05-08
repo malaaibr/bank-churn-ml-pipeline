@@ -1,0 +1,12 @@
+=== LEAKAGE AUDIT REPORT ===
+Notebook : bank_churn_ml_pipeline_FINAL.ipynb
+1. Scaler mean drift from X_train means: 0.000000  (expect < 0.001)  PASS
+2. Original churn rate: 0.2037
+   y_val mean:  0.2037  (drift=0.0000)  PASS
+   y_test mean: 0.2035  (drift=0.0002)  PASS
+3. X_train_smote rows: 10,192  (training data only)
+   X_val_df rows:      1,600  (expected 1,600)  PASS
+   X_test_df rows:     2,000  (expected 2,000)  PASS
+4. Manual check: X_test_df and y_test are absent from model comparison and tuning cells  PASS
+5. Final test ROC-AUC: 0.8532  (floor > 0.80)  PASS
+=== LEAKAGE AUDIT PASSED ===
